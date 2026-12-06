@@ -1,7 +1,8 @@
 """Publishes the Sunday-evening fade for the portfolio dashboard, in its results contract (version 1).
 
-Root: dashboard/ . One strategy, `sunday_fade_1k`, with the role "monitor" (shown for comparison, never added to the
-portfolio figures). One row per weekend, dated by the UTC day on which the trades are closed.
+Root: dashboard/ . One strategy, `sunday_fade_1k`, with the role "portfolio" (counted in the dashboard's portfolio
+figures; "monitor" until 7 Dec 2026, see PAPER_RULE.md, Addendum 4). One row per weekend, dated by the UTC day on which
+the trades are closed.
 
   backtest rows   the study's two-leg 1% Sunday-evening cell on its 29 weekends (results/posthoc_by_weekend.csv):
                   trade prints and assumed costs, in-sample.
@@ -40,7 +41,7 @@ MANIFEST = {
         "of the close. Backtest rows are the study's 29 weekends at trade prints with assumed costs (in-sample). Paper rows use recorded "
         "order books, the venue's fees and funding. Research only: no money is traded."),
     "ticket_usd": TICKET,
-    "role": "monitor",
+    "role": "portfolio",
     "source_repo": "tokenized-stocks-arbitrage",
 }
 

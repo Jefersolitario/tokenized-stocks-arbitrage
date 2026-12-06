@@ -35,10 +35,12 @@ The backtest could not answer what an order really costs at 19:00 and 22:00 New 
   a trade with a per-weekend t above 2.
 - **`paper_eval.py <date>`** works out a recorded weekend under that rule and writes `results/paper/`.
 - **`publish_dashboard.py`** publishes the backtest and the paper weekends for the portfolio dashboard, in its results
-  contract, under `dashboard/` (strategy `sunday_fade_1k`, role `monitor`). Published weekends never change.
+  contract, under `dashboard/` (strategy `sunday_fade_1k`; role `portfolio` since 7 Dec 2026, `monitor` before).
+  Published weekends never change.
 
 First weekend (22 Nov 2026): +58 bps a trade after costs on 30 trades, median +29, with one trade supplying 40% of
-the total. One weekend is one observation.
+the total. Second weekend (29 Nov 2026): -77 bps a trade on 11 trades, median -41; most were sells of contracts whose
+stocks kept rising. Two weekends: +90 USD on 41 trades at 1,000 USD a trade. Two weekends are two observations.
 
 ### The schedule
 
