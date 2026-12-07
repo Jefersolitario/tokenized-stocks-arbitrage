@@ -154,15 +154,18 @@
   "otherwise": 60.0
  },
  "seconds_between_mids": 5.0,
+ "ended_utc": "2026-12-07T03:35:13+00:00",
+ "candles_1m": 28179,
+ "candles_1h": 9766,
  "stats": {
-  "requests": 42344,
+  "requests": 42833,
   "errors": 0,
   "http_429": 0,
   "refused": 0,
-  "book_rows": 38368,
-  "mid_rows": 3669,
-  "ctx_rows": 26928,
-  "cycles": 436,
+  "book_rows": 38632,
+  "mid_rows": 3714,
+  "ctx_rows": 27280,
+  "cycles": 439,
   "notes": []
  }
 }
