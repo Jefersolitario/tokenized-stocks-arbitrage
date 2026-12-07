@@ -155,14 +155,14 @@
  },
  "seconds_between_mids": 5.0,
  "stats": {
-  "requests": 30412,
+  "requests": 33543,
   "errors": 0,
   "http_429": 0,
   "refused": 0,
-  "book_rows": 27632,
-  "mid_rows": 2565,
-  "ctx_rows": 18832,
-  "cycles": 314,
+  "book_rows": 30360,
+  "mid_rows": 2937,
+  "ctx_rows": 21560,
+  "cycles": 345,
   "notes": []
  }
 }
