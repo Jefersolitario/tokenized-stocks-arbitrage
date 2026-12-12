@@ -40,7 +40,9 @@ The backtest could not answer what an order really costs at 19:00 and 22:00 New 
 
 First weekend (22 Nov 2026): +58 bps a trade after costs on 30 trades, median +29, with one trade supplying 40% of
 the total. Second weekend (29 Nov 2026): -77 bps a trade on 11 trades, median -41; most were sells of contracts whose
-stocks kept rising. Two weekends: +90 USD on 41 trades at 1,000 USD a trade. Two weekends are two observations.
+stocks kept rising. Third weekend (6 Dec 2026): +89 bps a trade on 21 trades, median +58. Three weekends: +276 USD on
+62 trades at 1,000 USD a trade; the cost check after three weekends passed (10.4 bps a stock fill against a mark of
+15). Three weekends are three observations.
 
 ### The schedule
 

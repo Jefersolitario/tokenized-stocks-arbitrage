@@ -128,3 +128,16 @@ on Monday without an outside price file.
   works: the 3-weekend and 12-weekend marks still decide.
 - Still open: the weekly evaluation needs the outside price file and is run by hand (the proposal at the end of
   Addendum 3 has not been answered).
+
+## Addendum 5 (12 Dec 2026): third weekend; the 3-weekend cost check
+
+- Weekend of 6 Dec 2026, worked out on 12 Dec with the closes of Friday 4 Dec for 76 of the 86 contracts: 21 trades,
+  +88.5 bps a trade after costs (+185.87 USD), median +57.9, 15 of 21 positive. One trade lost 522 bps, of which 325
+  were the cost of its two stock fills (UMC: 124 bps in, 201 bps out, a book too thin for 1,000 USD).
+- **Cost check after 3 recorded weekends: passed, carry on.** The 124 stock-leg fills of the primary cell cost 10.4 bps
+  on average against the mid (median 3.4); by weekend 7.2, 6.7 and 17.0. The mark was 15 or less.
+- Three weekends: +276.22 USD on 62 trades, +44.6 bps a trade pooled (median +30.5). The weekend means are +58.2, -76.7
+  and +88.5: mean +23.4, t 0.46. Nothing can be read from that yet; the 12-weekend mark decides.
+- Which contracts have a Friday close depends on the day the weekend is worked out, because the price source fills in
+  late (10 contracts still lacked 4 Dec on 12 Dec). That is a weakness of doing this by hand. The proposal at the end
+  of Addendum 3 would remove it and is still unanswered.
