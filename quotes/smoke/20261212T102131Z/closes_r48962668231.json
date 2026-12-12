@@ -1,0 +1,35 @@
+{
+ "version": "1.0",
+ "run": "r48962668231",
+ "fetched_utc": "2026-12-12T10:24:42+00:00",
+ "last_session": "2026-12-11",
+ "close_ms": 1797022800000,
+ "request": {
+  "interval": "1h",
+  "startTime": 1788382800000,
+  "endTime": 1797022800000
+ },
+ "sessions_wanted": 71,
+ "per_coin": {
+  "xyz:XYZ100": {
+   "candles": 2401,
+   "closes": 70
+  },
+  "xyz:TSLA": {
+   "candles": 2401,
+   "closes": 70
+  },
+  "xyz:NVDA": {
+   "candles": 2401,
+   "closes": 70
+  }
+ },
+ "failed": [],
+ "seconds": 19,
+ "stats": {
+  "requests": 3,
+  "errors": 0,
+  "http_429": 0,
+  "refused": 0
+ }
+}
