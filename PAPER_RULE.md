@@ -182,7 +182,8 @@ is the last US cash session before the weekend; its cash close is 16:00 New York
    fetches the venue's hourly candles (`fetch_history.py`: about 100 days, keeping only the candle that ends at each
    cash close, into `quotes/<date>/closes_<run>.csv.gz`), runs `paper_eval.py <date>` and `publish_dashboard.py`,
    and pushes the results to `main`. It publishes only when `paper_gate.py` finds the recording complete: a full
-   recording that ended without refusals, and books at 19:00 and 22:00 within the rule's tolerances. Otherwise it
+   recording that ended without refusals, and a two-sided book at both 19:00 and 22:00, within the rule's
+   tolerances, for at least 90% of the recorded stock contracts. Otherwise it
    publishes nothing and says why, and the weekend can be worked out later with the same code from the same files.
    The venue serves only its most recent 5,000 or so hourly candles, so a weekend left that way must be fetched within
    about three months.
