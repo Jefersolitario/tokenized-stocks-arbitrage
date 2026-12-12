@@ -111,3 +111,33 @@ and change nothing published.
 Put to the owner on the same day, to be settled by an addendum before the second recording: taking the stock's
 reference price and the hedge ratio from the venue's own prices, so that each weekend can be worked out and published
 on Monday without an outside price file.
+
+## Addendum 4 (7 Dec 2026): second weekend published; dashboard role changed to `portfolio`
+
+- The weekend of 29 Nov 2026 was worked out on 6 Dec (UTC), once the price source had the closes of Friday 27 Nov (a
+  half day, close at 13:00 New York) for 80 of the 86 contracts: 11 trades, -76.7 bps a trade after costs (-84.32 USD),
+  median -40.5, 4 of 11 positive. Nine of the 11 trades sold the stock contract. The five losing sells (SHAZ, KORU,
+  DRAM, SNDK, MU) were in contracts whose stocks kept rising: KORU's official price went from 6.01 on Friday to 7.00 at
+  Monday's open, SHAZ's from 17.28 to 19.12, DRAM's from 37.57 to 40.22. The weekend is published as worked out and is
+  final.
+- Two weekends so far: +90.35 USD on 41 trades (+22 bps a trade pooled; the two weekend means are +58.2 and -76.7).
+  Stock fills cost 7.2 and 6.7 bps on average.
+- At the owner's request the strategy's role on the portfolio dashboard is `portfolio` from 7 Dec 2026 (it was
+  `monitor`), so its rows are counted in the dashboard's portfolio figures. This is a choice about what the dashboard
+  adds up. The rule, its cells and the pass marks above are unchanged, and the change is not evidence that the rule
+  works: the 3-weekend and 12-weekend marks still decide.
+- Still open: the weekly evaluation needs the outside price file and is run by hand (the proposal at the end of
+  Addendum 3 has not been answered).
+
+## Addendum 5 (12 Dec 2026): third weekend; the 3-weekend cost check
+
+- Weekend of 6 Dec 2026, worked out on 12 Dec with the closes of Friday 4 Dec for 76 of the 86 contracts: 21 trades,
+  +88.5 bps a trade after costs (+185.87 USD), median +57.9, 15 of 21 positive. One trade lost 522 bps, of which 325
+  were the cost of its two stock fills (UMC: 124 bps in, 201 bps out, a book too thin for 1,000 USD).
+- **Cost check after 3 recorded weekends: passed, carry on.** The 124 stock-leg fills of the primary cell cost 10.4 bps
+  on average against the mid (median 3.4); by weekend 7.2, 6.7 and 17.0. The mark was 15 or less.
+- Three weekends: +276.22 USD on 62 trades, +44.6 bps a trade pooled (median +30.5). The weekend means are +58.2, -76.7
+  and +88.5: mean +23.4, t 0.46. Nothing can be read from that yet; the 12-weekend mark decides.
+- Which contracts have a Friday close depends on the day the weekend is worked out, because the price source fills in
+  late (10 contracts still lacked 4 Dec on 12 Dec). That is a weakness of doing this by hand. The proposal at the end
+  of Addendum 3 would remove it and is still unanswered.
