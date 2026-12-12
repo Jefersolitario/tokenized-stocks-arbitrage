@@ -33,10 +33,18 @@ The backtest could not answer what an order really costs at 19:00 and 22:00 New 
   threshold, entered at 19:00 and closed at 22:00 New York at recorded book prices. After 3 weekends it carries on
   only if a stock fill costs 15 bps or less on average; after 12, a real-money pilot is considered only above +25 bps
   a trade with a per-weekend t above 2.
-- **`paper_eval.py <date>`** works out a recorded weekend under that rule and writes `results/paper/`.
+- **`paper_eval.py <date>`** works out a recorded weekend under that rule and writes `results/paper/`. It refuses to
+  overwrite a weekend already worked out.
 - **`publish_dashboard.py`** publishes the backtest and the paper weekends for the portfolio dashboard, in its results
   contract, under `dashboard/` (strategy `sunday_fade_1k`; role `portfolio` since 7 Dec 2026, `monitor` before).
   Published weekends never change.
+- **From the weekend of 13 Dec 2026 this runs by itself** (PAPER_RULE.md, Addendum 6). The reference price and the
+  hedge ratio come from the venue's own hourly candles, and the sessions from the calendar in `market_calendar.py`,
+  so the official price file is no longer needed for new weekends. After the Sunday recording, a second job of the
+  workflow checks that the recording is complete (`paper_gate.py`), fetches about 100 days of hourly closes
+  (`fetch_history.py`, into `quotes/<date>/closes_<run>.csv.gz`), runs `paper_eval.py` and `publish_dashboard.py`,
+  and pushes the result to `main`, usually before 23:15 New York. The first three weekends stay as published, with official
+  inputs; they were worked out by hand with `official/daily.csv.gz`.
 
 First weekend (22 Nov 2026): +58 bps a trade after costs on 30 trades, median +29, with one trade supplying 40% of
 the total. Second weekend (29 Nov 2026): -77 bps a trade on 11 trades, median -41; most were sells of contracts whose
@@ -53,7 +61,17 @@ Actions list each Sunday, all but one lasting a few seconds.
 
 - **Start one by hand:** Actions, `weekend-quotes`, Run workflow; or change the number in `quotes/START` and push.
 - **Stop it:** disable the `weekend-quotes` workflow in the Actions tab.
-- A change to `record_quotes.py` runs a 150-second test and saves its output under `quotes/smoke/`.
+- A change to `record_quotes.py` or to the workflow runs a 150-second test and saves its output under
+  `quotes/smoke/`; the second job then fetches the hourly history of three contracts into the same folder as a test
+  of the fetch, and never works out or publishes a weekend.
+- **The weekly result.** Each run shows two jobs, `record` and `evaluate`. After the run that recorded, `evaluate`
+  either publishes (a commit "paper: weekend of <date> worked out and published" on `main`, with
+  `results/paper/<date>_*`, `quotes/<date>/closes_*` and `dashboard/`) or says in its summary why it did not. On the
+  runs that only looked at the clock, `evaluate` is skipped or says that the run recorded nothing.
+- **Work out a recorded Sunday later:** Actions, `weekend-quotes`, Run workflow, with `evaluate_date` set to the
+  Sunday (records nothing). Or by hand from the repository root: `python fetch_history.py <date>`, then
+  `python paper_eval.py <date>` and `python publish_dashboard.py`. The answer does not depend on the day this is done,
+  as long as the hourly history is fetched within about three months.
 
 ## Layout
 
@@ -68,6 +86,7 @@ Actions list each Sunday, all but one lasting a few seconds.
 | `report_numbers.py` | Prints the numbers quoted in the report |
 | `test_stats.py`, `synth_test.py` | Checks of the statistics on synthetic data |
 | `PAPER_RULE.md`, `record_quotes.py`, `paper_eval.py`, `quotes/` | The paper test |
+| `market_calendar.py`, `fetch_history.py`, `paper_gate.py`, `test_venue_inputs.py` | Venue inputs and the weekly job (Addendum 6) and their offline checks |
 | `publish_dashboard.py`, `dashboard/` | The series the portfolio dashboard reads |
 | `HISTORY.md` | Where the commit history comes from, with old and new hashes |
 
@@ -80,6 +99,7 @@ python build_panel.py && python spreads.py && python audit.py && python analyze.
 python this_weekend.py && python coverage_check.py && python posthoc_next_trade.py && python fee_history_check.py && python posthoc_breadth.py
 python report_numbers.py key
 python test_stats.py && python synth_test.py
+python test_venue_inputs.py && python record_quotes.py --selftest
 ```
 
 Do not re-run `fetch.py` to check the study. The venue serves only its most recent 5,000 or so candles per interval,
@@ -90,7 +110,7 @@ so a new download replaces the earliest weekends of the sample with later ones.
 - **Venue data:** public endpoints of Hyperliquid (`api.hyperliquid.xyz/info`) and Binance spot, no key. The sample
   holds only contracts that were still listed on 22 Nov 2026: the venue returns no history for delisted ones.
 - **Official prices:** daily opens and closes from a public copy of Yahoo daily bars. `official/official_notes.txt`
-  lists what each ticker covers.
+  lists what each ticker covers. Used by the study and by the paper weekends before 13 Dec 2026; not needed after.
 - **Costs:** Hyperliquid's taker fee for these markets was 0.9 bps a fill in growth mode on 22 Nov 2026 (9 bps
   otherwise). The paper test's result depends on that staying so.
 
