@@ -7,7 +7,8 @@ the trades are closed.
   backtest rows   the study's two-leg 1% Sunday-evening cell on its 29 weekends (results/posthoc_by_weekend.csv):
                   trade prints and assumed costs, in-sample.
   paper rows      weekends worked out by paper_eval.py at recorded book prices (results/paper/<date>_trades.csv,
-                  primary cell, official reference).
+                  primary cell, the rule's rows only: reference = "official" before 13 Dec 2026, rule_row = 1 from
+                  the weekend of 13 Dec 2026 on, when the inputs come from the venue (PAPER_RULE.md, Addendum 6)).
 
 PnL is in USD at 1,000 USD for the stock leg of every trade. The two modes are never joined into one curve.
 Published rows never change: a run that would alter one stops with an error.
@@ -39,7 +40,9 @@ MANIFEST = {
         "beta times the Nasdaq-100 contract's move, trade 1,000 USD against the difference (sell the stock contract if it is above, buy "
         "if below) with the opposite position in the index contract, and close both at 22:00. One row per weekend, dated by the UTC day "
         "of the close. Backtest rows are the study's 29 weekends at trade prints with assumed costs (in-sample). Paper rows use recorded "
-        "order books, the venue's fees and funding. Research only: no money is traded."),
+        "order books, the venue's fees and funding. From the weekend of 13 Dec 2026 on, Friday's close and the hedge ratio are taken from the "
+        "venue's own hourly prices instead of official closes, and each weekend is worked out and published by the scheduled job. "
+        "Research only: no money is traded."),
     "ticket_usd": TICKET,
     "role": "portfolio",
     "source_repo": "tokenized-stocks-arbitrage",
@@ -59,11 +62,19 @@ def backtest_rows():
     return rows
 
 
+def is_rule_row(r):
+    """The rule's rows: marked rule_row = 1 from 13 Dec 2026 on; before that, the rows with the official reference
+    (the venue rows of those weekends were a stand-in outside the rule, Addendum 1)."""
+    if r.get("rule_row") not in (None, ""):
+        return r["rule_row"] == "1"
+    return r["reference"] == "official"
+
+
 def paper_rows():
     rows = []
     for p in sorted((HERE / "results" / "paper").glob("*_trades.csv")):
         sunday = dt.date.fromisoformat(p.name[:10])
-        net = [float(r["net_bps"]) for r in csv.DictReader(open(p)) if r["cell"] == "primary" and r["reference"] == "official"]
+        net = [float(r["net_bps"]) for r in csv.DictReader(open(p)) if r["cell"] == "primary" and is_rule_row(r)]
         rows.append({"date": sunday + dt.timedelta(days=1), "mode": "paper", "pnl": sum(net) * TICKET / 1e4, "capital": 0.0, "n_trades": len(net)})
     return rows
 

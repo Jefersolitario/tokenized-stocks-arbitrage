@@ -11,6 +11,12 @@ name: weekend-quotes
 #
 # By hand: "Run workflow" in the Actions tab, or change the number in quotes/START and push. A change to
 # record_quotes.py or to this file runs a 150-second test instead.
+#
+# After a full recording, the second job (evaluate) works the weekend out under PAPER_RULE.md (Addendum 6: venue
+# inputs, from 13 Dec 2026) and publishes it: it fetches the venue's hourly closes (fetch_history.py), runs
+# paper_eval.py and publish_dashboard.py, and pushes quotes/<date>/closes_*, results/paper/<date>_* and dashboard/ to
+# main. It does so only when paper_gate.py finds the recording complete; otherwise it says why and publishes nothing.
+# It never runs inside the recording. To run only this job for a recorded Sunday: "Run workflow" with evaluate_date.
 on:
   schedule:
     - cron: "5,35 15-23 * * 0"   # Sunday 15:05 to 23:35 UTC
@@ -21,6 +27,10 @@ on:
         description: "Record from now until 22:30 New York even if it is not Sunday evening"
         type: boolean
         default: false
+      evaluate_date:
+        description: "Record nothing; only work out and publish the paper weekend of this Sunday (YYYY-MM-DD) from its recorded files"
+        type: string
+        default: ""
   push:
     branches: [main]
     paths:
@@ -36,16 +46,22 @@ jobs:
   record:
     runs-on: ubuntu-latest
     timeout-minutes: 356
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
     steps:
       - name: What kind of run is this?
         id: mode
         env:
           EVENT: ${{ github.event_name }}
           FORCE: ${{ inputs.force }}
+          EVALUATE_DATE: ${{ inputs.evaluate_date }}
         run: |
           day=$(TZ=America/New_York date +%u)
           hm=$(TZ=America/New_York date +%H%M)
-          if [ "$EVENT" = "push" ]; then
+          if [ -n "$EVALUATE_DATE" ]; then
+            mode=none
+            echo "Only the paper weekend of $EVALUATE_DATE is worked out (job evaluate). Nothing to record."
+          elif [ "$EVENT" = "push" ]; then
             mode=push
           elif [ "$FORCE" = "true" ]; then
             mode=force
@@ -83,3 +99,96 @@ jobs:
                 python record_quotes.py --smoke 150 --git-push
               fi ;;
           esac
+
+  evaluate:
+    # After the recording job, never inside it. Skipped when the recording job had nothing to do (mode none).
+    needs: record
+    if: >-
+      ${{ !cancelled() && (needs.record.outputs.mode == 'full' || needs.record.outputs.mode == 'force' ||
+      needs.record.outputs.mode == 'push' || (github.event_name == 'workflow_dispatch' && inputs.evaluate_date != '')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Is the recording complete?
+        id: gate
+        env:
+          EVALUATE_DATE: ${{ inputs.evaluate_date }}
+          RECORD_RESULT: ${{ needs.record.result }}
+        run: |
+          if [ -n "$EVALUATE_DATE" ]; then
+            python paper_gate.py --date "$EVALUATE_DATE"
+          else
+            python paper_gate.py --run "r$GITHUB_RUN_ID" --record-result "$RECORD_RESULT"
+          fi
+      - name: Test fetch of candle history (test recording only, 3 contracts)
+        if: steps.gate.outputs.smoke_dir != ''
+        env:
+          SMOKE_DIR: ${{ steps.gate.outputs.smoke_dir }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! python fetch_history.py --smoke "$SMOKE_DIR"; then
+            echo "::warning::The test fetch of candle history failed: see the log above."
+            exit 0
+          fi
+          git add -- "$SMOKE_DIR"
+          git diff --cached --quiet && exit 0
+          git commit -q -m "research(weekend-quotes): smoke test of the candle-history fetch"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "::warning::could not push the test fetch"
+      - name: Install
+        if: steps.gate.outputs.publish == 'true'
+        run: pip install -q -r requirements.txt
+      - name: Offline checks
+        if: steps.gate.outputs.publish == 'true'
+        run: python test_venue_inputs.py && python record_quotes.py --selftest
+      - name: Fetch the venue's hourly closes
+        id: fetch
+        if: steps.gate.outputs.publish == 'true'
+        env:
+          DATE: ${{ steps.gate.outputs.date }}
+        run: python fetch_history.py "$DATE"
+      - name: Work out the weekend
+        id: eval
+        if: steps.gate.outputs.publish == 'true'
+        env:
+          DATE: ${{ steps.gate.outputs.date }}
+        run: python paper_eval.py "$DATE"
+      - name: Publish to the dashboard
+        id: publish
+        if: steps.gate.outputs.publish == 'true'
+        run: python publish_dashboard.py
+      - name: Commit and push
+        if: ${{ always() && steps.gate.outputs.publish == 'true' && steps.fetch.outcome == 'success' }}
+        env:
+          DATE: ${{ steps.gate.outputs.date }}
+          PUBLISHED: ${{ steps.publish.outcome }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "quotes/$DATE"/closes_*
+          if [ "$PUBLISHED" = "success" ]; then
+            git add -- "results/paper/${DATE}_trades.csv" "results/paper/${DATE}_summary.json" dashboard
+            msg="paper: weekend of $DATE worked out and published (venue inputs, PAPER_RULE.md Addendum 6)"
+          else
+            msg="paper: candle history for $DATE (the weekend was not worked out: see the run log)"
+            echo "::warning::$DATE was not worked out or not published; only its candle history is committed."
+          fi
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "$msg"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "::error::could not push to main"
+          exit 1

@@ -141,3 +141,64 @@ on Monday without an outside price file.
 - Which contracts have a Friday close depends on the day the weekend is worked out, because the price source fills in
   late (10 contracts still lacked 4 Dec on 12 Dec). That is a weakness of doing this by hand. The proposal at the end
   of Addendum 3 would remove it and is still unanswered.
+
+## Addendum 6 (12 Dec 2026): venue inputs from the weekend of 13 Dec 2026; each weekend worked out and published by the scheduled job
+
+Accepted by the owner on 12 Dec 2026 and written before the recording of Sunday 13 Dec 2026. It answers the proposal
+at the end of Addendum 3.
+
+**What this is and is not.** It is written after three weekends were seen. Its basis is coverage (the rule skipped 24,
+6 and 10 of 86 contracts for lack of an official close), removing the hand step, and removing the choice of the day on
+which a weekend is worked out (which contracts were in depended on it). Its basis is not profit. Three weekends cannot
+rank the two versions, and the comparison below is not evidence for either.
+
+**From the weekend of 13 Dec 2026 on, every cell takes both inputs from the venue's own prices.** "The last session"
+is the last US cash session before the weekend; its cash close is 16:00 New York, 13:00 on a half day.
+
+1. **Reference price** (replaces "Friday's official close of the stock" in item 2 of the rule): the close of the
+   venue's 1-hour candle that ends at the cash close of the last session, for the contract itself. The contract is
+   skipped that weekend, and listed as skipped for a thin reference, when that candle has fewer than 20 trades. (On
+   29 Nov one contract's closing candle held 2 trades and stood 220 bps from the official close.) The index
+   contract's price at the cash close is taken from the same kind of candle, as before, with no trade-count guard.
+2. **Hedge ratio** (replaces item 1 of the rule): OLS slope of the contract's daily returns on xyz:XYZ100's daily
+   returns, a daily return being the ratio of the venue's candle closes at consecutive cash closes, over the last 60
+   sessions up to and including the last session (61 closes). A return needs both closes of both contracts. Clipped
+   to 0 to 3. Contract returns beyond plus or minus 40% in a day are left out (stock splits: venue prices are not
+   adjusted). With fewer than 30 usable returns, 1.0. Only candles ending at or before the last cash close are used.
+3. **Calendar.** Sessions and their closing times come from `market_calendar.py`, not from the outside price file:
+   the NYSE holidays and early closes for 2026 and 2027 as published on nyse.com (read on 12 Dec 2026). Among them:
+   Thursday 24 Dec 2026 closes at 13:00, Friday 25 Dec 2026 and Friday 1 Jan 2027 are holidays, so are Monday
+   18 Jan and Monday 15 Feb 2027, so the weekends of 17 Jan and 14 Feb 2027 are left out (the rule covers only
+   weekends whose reopening is on a Sunday evening). A date outside 2026-2027 stops the work with an error rather
+   than a guess; extending the calendar, or adding a closure announced at short notice, is done by a dated addendum.
+4. **Item 7 of the rule (splits) from venue prices.** A contract whose mid at the signal time is more than 40% away
+   from its reference price is skipped for that cell and listed as a suspected split. It did not occur on the three
+   recorded weekends.
+5. **Unchanged:** the signal time, the 1% threshold, entry and exit, sizes, costs, the three side cells and the pass
+   marks. Weekends 1 to 3 (22 Nov, 29 Nov, 6 Dec 2026) stay exactly as published, with official inputs. The
+   12-weekend mark counts every recorded weekend as published: three with official inputs, the rest with venue
+   inputs. The strategy id on the dashboard stays `sunday_fade_1k`; its description names the switch date.
+6. **How a weekend is worked out now.** After a full recording, a second job of the `weekend-quotes` workflow
+   fetches the venue's hourly candles (`fetch_history.py`: about 100 days, keeping only the candle that ends at each
+   cash close, into `quotes/<date>/closes_<run>.csv.gz`), runs `paper_eval.py <date>` and `publish_dashboard.py`,
+   and pushes the results to `main`. It publishes only when `paper_gate.py` finds the recording complete: a full
+   recording that ended without refusals, and books at 19:00 and 22:00 within the rule's tolerances. Otherwise it
+   publishes nothing and says why, and the weekend can be worked out later with the same code from the same files.
+   The venue serves only its most recent 5,000 or so hourly candles, so a weekend left that way must be fetched within
+   about three months.
+
+**The three recorded weekends both ways** (primary cell, 1,000 USD a trade; the venue rows use the study's candles
+and the recordings as history):
+
+| Inputs | Trades | USD | bps a trade, pooled | Mean cost of a stock fill |
+|---|---|---|---|---|
+| Official, as published | 62 | +276.22 | +44.6 | 10.4 bps |
+| Venue reference and venue hedge ratio, complete history, no guard | 88 | +497.49 | +56.5 | 13.2 bps |
+| The same with the 20-trade guard (and the 40% filter): the rule from 13 Dec | 73 | +483.55 | +66.2 | 6.7 bps |
+
+By weekend, the last row is 39 trades and +286.43 USD, 16 and -82.30, 18 and +279.42 (weekend means +73.4, -51.4 and
++155.2 bps). The guard left out 10, 14 and 15 contracts; their closing candles are thin because they trade little,
+so it also leaves out the thinnest books, which is why the cost of a fill falls. With full coverage and no guard a
+stock fill cost 13.2 bps on average against 10.4 as published; the mark is 15. None of these differences is a reason
+for the change. A re-run of the 29-weekend backtest with venue inputs is being done separately and will be reported
+to the owner.
