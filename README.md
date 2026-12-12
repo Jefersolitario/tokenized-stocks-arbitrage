@@ -45,6 +45,13 @@ The backtest could not answer what an order really costs at 19:00 and 22:00 New 
   (`fetch_history.py`, into `quotes/<date>/closes_<run>.csv.gz`), runs `paper_eval.py` and `publish_dashboard.py`,
   and pushes the result to `main`, usually before 23:15 New York. The first three weekends stay as published, with official
   inputs; they were worked out by hand with `official/daily.csv.gz`.
+- **Safeguards of the weekly job** (PAPER_RULE.md, Addendum 6):
+  - A contract is skipped that weekend when its closing hour on Friday has fewer than 20 trades (a thin or stale
+    reference price).
+  - A contract is skipped when its price at the signal time on Sunday is more than 40% from Friday's reference, as a
+    suspected stock split.
+  - The weekend is published only if at least 90% of the recorded stock contracts have a two-sided order book at
+    both 19:00 and 22:00 New York. Otherwise nothing is published and the run says why.
 
 First weekend (22 Nov 2026): +58 bps a trade after costs on 30 trades, median +29, with one trade supplying 40% of
 the total. Second weekend (29 Nov 2026): -77 bps a trade on 11 trades, median -41; most were sells of contracts whose
