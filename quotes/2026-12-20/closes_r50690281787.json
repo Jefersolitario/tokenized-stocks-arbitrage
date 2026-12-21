@@ -1,0 +1,371 @@
+{
+ "version": "1.0",
+ "run": "r50690281787",
+ "fetched_utc": "2026-12-21T03:45:00+00:00",
+ "last_session": "2026-12-18",
+ "close_ms": 1797627600000,
+ "request": {
+  "interval": "1h",
+  "startTime": 1788987600000,
+  "endTime": 1797627600000
+ },
+ "sessions_wanted": 72,
+ "per_coin": {
+  "xyz:XYZ100": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:TSLA": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:NVDA": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:HOOD": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:INTC": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:PLTR": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:COIN": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:META": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:AAPL": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:MSFT": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:ORCL": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:GOOGL": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:AMZN": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:AMD": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:MU": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:SNDK": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:MSTR": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:CRCL": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:NFLX": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:COST": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:LLY": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:TSM": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:RIVN": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:BABA": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:USAR": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:CRWV": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:URNM": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:GME": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:EWY": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:EWJ": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:HIMS": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:DKNG": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:LITE": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:XLE": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:BX": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:MRVL": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:RKLB": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:DRAM": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:CBRS": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:EWZ": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:ZM": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:EBAY": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:ARM": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:EWT": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:SPCX": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:ASML": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:BB": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:QNT": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:DELL": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:IBM": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:AVGO": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:NOW": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:NBIS": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:WDC": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:NOK": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:SMH": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:BE": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:QCOM": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:AMAT": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:SHAZ": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:SKHY": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:KSTR": {
+   "candles": 2265,
+   "closes": 68
+  },
+  "xyz:GEV": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:KORU": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:LYTE": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:NCLD": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:SOXL": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:MAGS": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:IREN": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:NET": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:CRWD": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:RDDT": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:AAOI": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:MRNA": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:XBI": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:BMNR": {
+   "candles": 2401,
+   "closes": 71
+  },
+  "xyz:SNXX": {
+   "candles": 2263,
+   "closes": 68
+  },
+  "xyz:CVX": {
+   "candles": 2212,
+   "closes": 66
+  },
+  "xyz:TLT": {
+   "candles": 2211,
+   "closes": 66
+  },
+  "xyz:LRCX": {
+   "candles": 1758,
+   "closes": 53
+  },
+  "xyz:UMC": {
+   "candles": 1760,
+   "closes": 53
+  },
+  "xyz:TWST": {
+   "candles": 1755,
+   "closes": 53
+  },
+  "xyz:GLW": {
+   "candles": 1756,
+   "closes": 53
+  },
+  "xyz:TTWO": {
+   "candles": 943,
+   "closes": 29
+  },
+  "xyz:MUU": {
+   "candles": 944,
+   "closes": 29
+  },
+  "xyz:ICE": {
+   "candles": 1209,
+   "closes": 36
+  },
+  "xyz:PANW": {
+   "candles": 715,
+   "closes": 21
+  }
+ },
+ "failed": [],
+ "seconds": 578,
+ "stats": {
+  "requests": 87,
+  "errors": 0,
+  "http_429": 0,
+  "refused": 0
+ }
+}
