@@ -1,0 +1,865 @@
+{
+ "sunday": "2026-12-27",
+ "inputs": "venue (PAPER_RULE.md, Addendum 6)",
+ "friday": "2026-12-24",
+ "last_session": "2026-12-24",
+ "cash_close_new_york": "13:00",
+ "index_reference": 27984.0,
+ "index_reference_trades": 3172,
+ "index_reference_recorded": 27984.0,
+ "index_move_19_pct": -0.534,
+ "beta_window": [
+  "2026-09-30",
+  "2026-12-24",
+  61
+ ],
+ "guards": {
+  "min_reference_trades": 20,
+  "max_abs_daily_return": 0.4
+ },
+ "contracts_recorded": 86,
+ "skipped": {
+  "no_reference": [],
+  "thin_reference": [
+   "BX",
+   "COST",
+   "CVX",
+   "EWJ",
+   "GEV",
+   "GLW",
+   "ICE",
+   "NCLD",
+   "RIVN",
+   "TWST",
+   "UMC"
+  ],
+  "no_mid_at_signal": [
+   "AAOI/signal_18",
+   "AAPL/signal_18",
+   "AMAT/signal_18",
+   "AMD/signal_18",
+   "AMZN/signal_18",
+   "ARM/signal_18",
+   "ASML/signal_18",
+   "AVGO/signal_18",
+   "BABA/signal_18",
+   "BB/signal_18",
+   "BE/signal_18",
+   "BMNR/signal_18",
+   "CBRS/signal_18",
+   "COIN/signal_18",
+   "CRCL/signal_18",
+   "CRWD/signal_18",
+   "CRWV/signal_18",
+   "DELL/signal_18",
+   "DKNG/signal_18",
+   "DRAM/signal_18",
+   "EBAY/signal_18",
+   "EWT/signal_18",
+   "EWY/signal_18",
+   "EWZ/signal_18",
+   "GME/signal_18",
+   "GOOGL/signal_18",
+   "HIMS/signal_18",
+   "HOOD/signal_18",
+   "IBM/signal_18",
+   "INTC/signal_18",
+   "IREN/signal_18",
+   "KORU/signal_18",
+   "KSTR/signal_18",
+   "LITE/signal_18",
+   "LLY/signal_18",
+   "LRCX/signal_18",
+   "LYTE/signal_18",
+   "MAGS/signal_18",
+   "META/signal_18",
+   "MRNA/signal_18",
+   "MRVL/signal_18",
+   "MSFT/signal_18",
+   "MSTR/signal_18",
+   "MU/signal_18",
+   "MUU/signal_18",
+   "NBIS/signal_18",
+   "NET/signal_18",
+   "NFLX/signal_18",
+   "NOK/signal_18",
+   "NOW/signal_18",
+   "NVDA/signal_18",
+   "ORCL/signal_18",
+   "PANW/signal_18",
+   "PLTR/signal_18",
+   "QCOM/signal_18",
+   "QNT/signal_18",
+   "RDDT/signal_18",
+   "RKLB/signal_18",
+   "SHAZ/signal_18",
+   "SKHY/signal_18",
+   "SMH/signal_18",
+   "SNDK/signal_18",
+   "SNXX/signal_18",
+   "SOXL/signal_18",
+   "SPCX/signal_18",
+   "TLT/signal_18",
+   "TSLA/signal_18",
+   "TSM/signal_18",
+   "TTWO/signal_18",
+   "URNM/signal_18",
+   "USAR/signal_18",
+   "WDC/signal_18",
+   "XBI/signal_18",
+   "XLE/signal_18",
+   "ZM/signal_18"
+  ],
+  "split_suspect": [],
+  "no_book": []
+ },
+ "cells": {
+  "venue": {
+   "primary": {
+    "trades": 12,
+    "net_mean_bps": 40.9,
+    "net_median_bps": 114.1,
+    "share_positive": 0.75,
+    "worst_bps": -671.3,
+    "best_bps": 256.9,
+    "gross_mid_bps": 53.6,
+    "spread_bps": 9.6,
+    "fee_bps": 6.2,
+    "funding_bps": 3.1,
+    "stock_fill_cost_mean_bps": 4.1,
+    "stock_fill_cost_median_bps": 3.2,
+    "long_stock_trades": 2,
+    "mean_beta": 2.46,
+    "usd_at_this_size": 49.0
+   },
+   "signal_18": {
+    "trades": 0
+   },
+   "entry_cost_20_or_less": {
+    "trades": 12,
+    "net_mean_bps": 40.9,
+    "net_median_bps": 114.1,
+    "share_positive": 0.75,
+    "worst_bps": -671.3,
+    "best_bps": 256.9,
+    "gross_mid_bps": 53.6,
+    "spread_bps": 9.6,
+    "fee_bps": 6.2,
+    "funding_bps": 3.1,
+    "stock_fill_cost_mean_bps": 4.1,
+    "stock_fill_cost_median_bps": 3.2,
+    "long_stock_trades": 2,
+    "mean_beta": 2.46,
+    "usd_at_this_size": 49.0
+   },
+   "usd_10000": {
+    "trades": 12,
+    "net_mean_bps": 35.5,
+    "net_median_bps": 108.7,
+    "share_positive": 0.75,
+    "worst_bps": -674.0,
+    "best_bps": 250.6,
+    "gross_mid_bps": 53.6,
+    "spread_bps": 15.0,
+    "fee_bps": 6.2,
+    "funding_bps": 3.1,
+    "stock_fill_cost_mean_bps": 6.8,
+    "stock_fill_cost_median_bps": 4.8,
+    "long_stock_trades": 2,
+    "mean_beta": 2.46,
+    "usd_at_this_size": 426.0
+   }
+  }
+ },
+ "inputs_by_contract": {
+  "AAOI": {
+   "reference": 32.186,
+   "reference_trades": 446,
+   "reference_usd": 126776,
+   "beta": 3.0,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "AAPL": {
+   "reference": 345.64,
+   "reference_trades": 1261,
+   "reference_usd": 1993407,
+   "beta": 0.239,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "AMAT": {
+   "reference": 297.33,
+   "reference_trades": 57,
+   "reference_usd": 19907,
+   "beta": 2.177,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "AMD": {
+   "reference": 481.26,
+   "reference_trades": 955,
+   "reference_usd": 356324,
+   "beta": 2.573,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "AMZN": {
+   "reference": 274.25,
+   "reference_trades": 659,
+   "reference_usd": 438388,
+   "beta": 0.717,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "ARM": {
+   "reference": 184.77,
+   "reference_trades": 318,
+   "reference_usd": 125461,
+   "beta": 2.546,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "ASML": {
+   "reference": 1344.8,
+   "reference_trades": 94,
+   "reference_usd": 32064,
+   "beta": 1.429,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "AVGO": {
+   "reference": 398.53,
+   "reference_trades": 385,
+   "reference_usd": 180705,
+   "beta": 1.548,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "BABA": {
+   "reference": 85.365,
+   "reference_trades": 93,
+   "reference_usd": 42269,
+   "beta": 0.375,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "BB": {
+   "reference": 13.082,
+   "reference_trades": 106,
+   "reference_usd": 96325,
+   "beta": 1.425,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "BE": {
+   "reference": 212.48,
+   "reference_trades": 189,
+   "reference_usd": 268910,
+   "beta": 2.942,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "BMNR": {
+   "reference": 13.716,
+   "reference_trades": 91,
+   "reference_usd": 100121,
+   "beta": 2.006,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "BX": {
+   "reference": 115.61,
+   "reference_trades": 11,
+   "reference_usd": 10692,
+   "beta": 0.552,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "CBRS": {
+   "reference": 131.32,
+   "reference_trades": 935,
+   "reference_usd": 510111,
+   "beta": 2.51,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "COIN": {
+   "reference": 101.7,
+   "reference_trades": 240,
+   "reference_usd": 93549,
+   "beta": 1.324,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "COST": {
+   "reference": 1051.8,
+   "reference_trades": 19,
+   "reference_usd": 13868,
+   "beta": 0.0,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "CRCL": {
+   "reference": 47.951,
+   "reference_trades": 1219,
+   "reference_usd": 946193,
+   "beta": 1.349,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "CRWD": {
+   "reference": 259.55,
+   "reference_trades": 112,
+   "reference_usd": 34048,
+   "beta": 0.846,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "CRWV": {
+   "reference": 57.066,
+   "reference_trades": 685,
+   "reference_usd": 442716,
+   "beta": 2.959,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "CVX": {
+   "reference": 209.52,
+   "reference_trades": 2,
+   "reference_usd": 34,
+   "beta": 0.0,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "DELL": {
+   "reference": 369.22,
+   "reference_trades": 494,
+   "reference_usd": 246004,
+   "beta": 2.56,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "DKNG": {
+   "reference": 17.691,
+   "reference_trades": 81,
+   "reference_usd": 111903,
+   "beta": 0.37,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "DRAM": {
+   "reference": 40.359,
+   "reference_trades": 1381,
+   "reference_usd": 1572669,
+   "beta": 2.438,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "EBAY": {
+   "reference": 98.545,
+   "reference_trades": 22,
+   "reference_usd": 19667,
+   "beta": 0.133,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "EWJ": {
+   "reference": 89.85,
+   "reference_trades": 4,
+   "reference_usd": 5022,
+   "beta": 0.702,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "EWT": {
+   "reference": 75.365,
+   "reference_trades": 52,
+   "reference_usd": 20036,
+   "beta": 1.941,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "EWY": {
+   "reference": 126.64,
+   "reference_trades": 673,
+   "reference_usd": 626197,
+   "beta": 1.693,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "EWZ": {
+   "reference": 30.34,
+   "reference_trades": 74,
+   "reference_usd": 34382,
+   "beta": 0.488,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "GEV": {
+   "reference": 814.7,
+   "reference_trades": 18,
+   "reference_usd": 21858,
+   "beta": 1.516,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "GLW": {
+   "reference": 107.05,
+   "reference_trades": 13,
+   "reference_usd": 2899,
+   "beta": 2.065,
+   "beta_returns": 56,
+   "returns_left_out": 0
+  },
+  "GME": {
+   "reference": 22.183,
+   "reference_trades": 372,
+   "reference_usd": 131422,
+   "beta": 0.203,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "GOOGL": {
+   "reference": 293.02,
+   "reference_trades": 829,
+   "reference_usd": 1449222,
+   "beta": 0.803,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "HIMS": {
+   "reference": 13.262,
+   "reference_trades": 434,
+   "reference_usd": 364406,
+   "beta": 1.253,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "HOOD": {
+   "reference": 76.587,
+   "reference_trades": 278,
+   "reference_usd": 100122,
+   "beta": 1.645,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "IBM": {
+   "reference": 284.41,
+   "reference_trades": 43,
+   "reference_usd": 43191,
+   "beta": 0.413,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "ICE": {
+   "reference": 181.8,
+   "reference_trades": 0,
+   "reference_usd": 0,
+   "beta": 0.118,
+   "beta_returns": 39,
+   "returns_left_out": 0
+  },
+  "INTC": {
+   "reference": 57.074,
+   "reference_trades": 752,
+   "reference_usd": 392038,
+   "beta": 2.406,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "IREN": {
+   "reference": 13.737,
+   "reference_trades": 728,
+   "reference_usd": 703922,
+   "beta": 2.994,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "KORU": {
+   "reference": 6.5613,
+   "reference_trades": 3144,
+   "reference_usd": 2446309,
+   "beta": 3.0,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "KSTR": {
+   "reference": 17.93,
+   "reference_trades": 40,
+   "reference_usd": 84844,
+   "beta": 0.907,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "LITE": {
+   "reference": 631.55,
+   "reference_trades": 430,
+   "reference_usd": 299714,
+   "beta": 2.915,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "LLY": {
+   "reference": 1349.7,
+   "reference_trades": 161,
+   "reference_usd": 80140,
+   "beta": 0.037,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "LRCX": {
+   "reference": 178.68,
+   "reference_trades": 26,
+   "reference_usd": 31914,
+   "beta": 2.256,
+   "beta_returns": 56,
+   "returns_left_out": 0
+  },
+  "LYTE": {
+   "reference": 14.918,
+   "reference_trades": 20,
+   "reference_usd": 3010,
+   "beta": 2.782,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "MAGS": {
+   "reference": 67.789,
+   "reference_trades": 23,
+   "reference_usd": 7626,
+   "beta": 0.875,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "META": {
+   "reference": 737.12,
+   "reference_trades": 879,
+   "reference_usd": 709216,
+   "beta": 0.785,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "MRNA": {
+   "reference": 250.56,
+   "reference_trades": 399,
+   "reference_usd": 584657,
+   "beta": 1.15,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "MRVL": {
+   "reference": 160.61,
+   "reference_trades": 509,
+   "reference_usd": 339592,
+   "beta": 2.707,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "MSFT": {
+   "reference": 466.12,
+   "reference_trades": 532,
+   "reference_usd": 257960,
+   "beta": 0.54,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "MSTR": {
+   "reference": 65.714,
+   "reference_trades": 431,
+   "reference_usd": 294348,
+   "beta": 1.483,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "MU": {
+   "reference": 760.35,
+   "reference_trades": 2658,
+   "reference_usd": 2721724,
+   "beta": 2.467,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "MUU": {
+   "reference": 13.501,
+   "reference_trades": 278,
+   "reference_usd": 157211,
+   "beta": 3.0,
+   "beta_returns": 32,
+   "returns_left_out": 0
+  },
+  "NBIS": {
+   "reference": 95.181,
+   "reference_trades": 1097,
+   "reference_usd": 1958589,
+   "beta": 3.0,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "NCLD": {
+   "reference": 12.312,
+   "reference_trades": 9,
+   "reference_usd": 1580,
+   "beta": 2.777,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "NET": {
+   "reference": 397.1,
+   "reference_trades": 645,
+   "reference_usd": 199312,
+   "beta": 1.439,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "NFLX": {
+   "reference": 65.617,
+   "reference_trades": 216,
+   "reference_usd": 118005,
+   "beta": 0.312,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "NOK": {
+   "reference": 8.2698,
+   "reference_trades": 29,
+   "reference_usd": 23443,
+   "beta": 1.722,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "NOW": {
+   "reference": 80.206,
+   "reference_trades": 33,
+   "reference_usd": 28977,
+   "beta": 0.697,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "NVDA": {
+   "reference": 141.86,
+   "reference_trades": 4596,
+   "reference_usd": 8711328,
+   "beta": 2.155,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "ORCL": {
+   "reference": 119.94,
+   "reference_trades": 177,
+   "reference_usd": 50591,
+   "beta": 1.667,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "PANW": {
+   "reference": 500.74,
+   "reference_trades": 60,
+   "reference_usd": 29063,
+   "beta": 1.0,
+   "beta_returns": 24,
+   "returns_left_out": 0
+  },
+  "PLTR": {
+   "reference": 207.98,
+   "reference_trades": 140,
+   "reference_usd": 100324,
+   "beta": 1.453,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "QCOM": {
+   "reference": 165.07,
+   "reference_trades": 71,
+   "reference_usd": 19287,
+   "beta": 1.47,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "QNT": {
+   "reference": 64.034,
+   "reference_trades": 72,
+   "reference_usd": 78446,
+   "beta": 1.84,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "RDDT": {
+   "reference": 115.4,
+   "reference_trades": 20,
+   "reference_usd": 9217,
+   "beta": 1.336,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "RIVN": {
+   "reference": 13.101,
+   "reference_trades": 16,
+   "reference_usd": 15847,
+   "beta": 0.82,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "RKLB": {
+   "reference": 56.463,
+   "reference_trades": 468,
+   "reference_usd": 162147,
+   "beta": 2.035,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "SHAZ": {
+   "reference": 31.69,
+   "reference_trades": 159,
+   "reference_usd": 137800,
+   "beta": 3.0,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "SKHY": {
+   "reference": 124.42,
+   "reference_trades": 1871,
+   "reference_usd": 2418460,
+   "beta": 2.514,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "SMH": {
+   "reference": 448.42,
+   "reference_trades": 140,
+   "reference_usd": 144676,
+   "beta": 1.978,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "SNDK": {
+   "reference": 87.382,
+   "reference_trades": 2533,
+   "reference_usd": 2536789,
+   "beta": 2.706,
+   "beta_returns": 59,
+   "returns_left_out": 1
+  },
+  "SNXX": {
+   "reference": 14.869,
+   "reference_trades": 886,
+   "reference_usd": 354062,
+   "beta": 3.0,
+   "beta_returns": 58,
+   "returns_left_out": 2
+  },
+  "SOXL": {
+   "reference": 38.769,
+   "reference_trades": 6498,
+   "reference_usd": 11218457,
+   "beta": 3.0,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "SPCX": {
+   "reference": 155.07,
+   "reference_trades": 2354,
+   "reference_usd": 2751930,
+   "beta": 1.197,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "TLT": {
+   "reference": 79.702,
+   "reference_trades": 29,
+   "reference_usd": 6230,
+   "beta": 0.0,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "TSLA": {
+   "reference": 393.26,
+   "reference_trades": 884,
+   "reference_usd": 2041620,
+   "beta": 1.295,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "TSM": {
+   "reference": 348.31,
+   "reference_trades": 424,
+   "reference_usd": 278240,
+   "beta": 1.742,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "TTWO": {
+   "reference": 211.15,
+   "reference_trades": 96,
+   "reference_usd": 46527,
+   "beta": 0.355,
+   "beta_returns": 32,
+   "returns_left_out": 0
+  },
+  "TWST": {
+   "reference": 122.13,
+   "reference_trades": 19,
+   "reference_usd": 19482,
+   "beta": 2.208,
+   "beta_returns": 56,
+   "returns_left_out": 0
+  },
+  "UMC": {
+   "reference": 12.483,
+   "reference_trades": 5,
+   "reference_usd": 2635,
+   "beta": 2.194,
+   "beta_returns": 56,
+   "returns_left_out": 0
+  },
+  "URNM": {
+   "reference": 38.078,
+   "reference_trades": 44,
+   "reference_usd": 25301,
+   "beta": 1.088,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "USAR": {
+   "reference": 6.0928,
+   "reference_trades": 1269,
+   "reference_usd": 1230065,
+   "beta": 2.028,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "WDC": {
+   "reference": 360.01,
+   "reference_trades": 449,
+   "reference_usd": 146310,
+   "beta": 2.309,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "XBI": {
+   "reference": 157.26,
+   "reference_trades": 24,
+   "reference_usd": 8049,
+   "beta": 0.63,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "XLE": {
+   "reference": 61.982,
+   "reference_trades": 60,
+   "reference_usd": 45951,
+   "beta": 0.113,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  },
+  "ZM": {
+   "reference": 88.388,
+   "reference_trades": 20,
+   "reference_usd": 18151,
+   "beta": 0.78,
+   "beta_returns": 60,
+   "returns_left_out": 0
+  }
+ },
+ "closes_file": "closes_r52189733051.csv.gz"
+}
